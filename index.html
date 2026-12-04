@@ -240,7 +240,7 @@ footer b{color:#fff}
     </div>
   </div>
 
-  <div class="note">🔒 <b>Bản mẫu demo.</b> Mã căn và nguồn hàng đã được ẩn, chỉ Trà giữ bản gốc. Đang hiển thị 100 căn chọn mẫu trong tổng quỹ căn.</div>
+  <div class="note">🔒 Mã căn và nguồn hàng đã được ẩn — chỉ Trà giữ bản gốc. Bảng hàng cập nhật trực tiếp từ dữ liệu của Trà; bấm “Nhận mã căn &amp; giá” để được tư vấn chi tiết từng căn.</div>
 
   <div class="resultbar">
     <span class="n" id="count">0</span><span class="mut">căn phù hợp</span>
@@ -396,6 +396,7 @@ const grid=$('#grid'), fPk=$('#f-pk'), fLo=$('#f-lo'), fDt=$('#f-dt'), fGia=$('#
 let curDu='';
 
 function buildAll(){
+  DATA=DATA.filter(d=>d&&d.gia>=3&&d.dt>=20); // bỏ căn giá nhập sai (thiếu số)
   $('#s-total').textContent=DATA.length;
   fLo.length=1;
   [...new Set(DATA.map(d=>d.lo))].sort().forEach(l=>fLo.add(new Option(l,l)));
