@@ -96,6 +96,17 @@ header{background:var(--green);color:#fff;position:sticky;top:0;z-index:40}
 .ztile .zpk{font-weight:700;font-size:14px;color:#1f332b}
 .ztile .zn{font-size:13px;color:var(--sand-d);font-weight:600;margin-top:3px}
 .ztile .zn b{font-size:18px;color:var(--green)}
+/* bản đồ mặt bằng */
+.mapscroll{overflow-x:auto;margin-top:16px;-webkit-overflow-scrolling:touch}
+.mapwrap{position:relative;min-width:700px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mapwrap img{width:100%;display:block}
+.mapins{position:absolute;inset:0}
+.mpin{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1.5px solid var(--green);border-radius:20px;padding:2px 8px;display:flex;align-items:center;gap:5px;cursor:pointer;font-family:inherit;box-shadow:0 2px 6px rgba(0,0,0,.2);white-space:nowrap}
+.mpin:hover{background:var(--green);border-color:var(--green)}
+.mpin:hover .mpk{color:#fff}
+.mpk{font-size:11px;font-weight:700;color:#1f332b}
+.mn{font-size:11px;font-weight:800;color:var(--green-d);background:var(--sand);border-radius:12px;padding:0 6px}
+.maphint{font-size:12px;color:var(--muted);margin-top:8px}
 .stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 16px}
 .stat b{font-size:20px;display:block}
@@ -247,6 +258,8 @@ footer b{color:#fff}
   <div class="wrap">
     <h2>Quỹ căn theo phân khu</h2>
     <div class="sub">Số căn đang chào bán ở từng phân khu, cập nhật theo ngày. Bấm vào một phân khu để xem bảng hàng.</div>
+    <div class="mapscroll"><div class="mapwrap"><img src="map.jpg" alt="Mặt bằng tổng thể Vinhomes Ocean Park 2 &amp; 3"><div class="mapins" id="mapins"></div></div></div>
+    <div class="maphint">↔ Vuốt ngang để xem toàn bản đồ. Bấm vào ô số ở mỗi phân khu để lọc bảng hàng.</div>
     <div id="zones"></div>
   </div>
 </section>
@@ -477,7 +490,25 @@ function buildAll(){
   opts.forEach(function(l){ fLo.add(new Option(l,l)); });
   fillPk();
   renderZones();
+  renderMap();
   render();
+}
+var MAP_POS={
+  'Chà Là':[87,31],'Ngọc Trai':[83,23],'San Hô':[69,35],'Kinh Đô':[72,47],
+  'Sao Biển':[71,54],'Hải Âu':[78,60],'Cọ Xanh':[75,63],'Đảo Dừa':[86,53],'Đường Lớn':[73,41],
+  'Phố Biển':[48,36],'Vịnh Xanh':[34,53],'Ánh Dương':[45,60],'Vịnh Thiên Đường':[51,54],
+  'Vịnh Tây':[48,73],'Đại Lộ Hoàng Đế':[52,62],'Thời Đại':[58,63]
+};
+function renderMap(){
+  var box=document.getElementById('mapins'); if(!box) return;
+  var html='';
+  Object.keys(MAP_POS).forEach(function(pk){
+    var items=DATA.filter(function(d){return d.pk===pk;});
+    if(!items.length) return;
+    var p=MAP_POS[pk], du=items[0].du;
+    html+='<button class="mpin" style="left:'+p[0]+'%;top:'+p[1]+'%" data-du="'+du+'" data-pk="'+pk+'"><span class="mpk">'+pk+'</span><span class="mn">'+items.length+'</span></button>';
+  });
+  box.innerHTML=html;
 }
 function renderZones(){
   var z=document.getElementById('zones'); if(!z) return;
@@ -495,7 +526,7 @@ function renderZones(){
   z.innerHTML=html;
 }
 document.addEventListener('click',function(e){
-  var t=e.target.closest('.ztile'); if(!t) return;
+  var t=e.target.closest('.ztile,.mpin'); if(!t) return;
   var du=t.dataset.du, pk=t.dataset.pk;
   document.querySelectorAll('#tabs .tab').forEach(function(x){ x.classList.toggle('active', x.dataset.du===du); });
   curDu=du; fillPk(); fPk.value=pk; render();
