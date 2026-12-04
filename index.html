@@ -32,8 +32,10 @@ header{background:var(--green);color:#fff;position:sticky;top:0;z-index:40}
 .statline .dot{opacity:.45;margin:0 7px}
 .hero h1{font-size:21px;font-weight:700;max-width:760px}
 .hero p{color:#cfe6dd;margin-top:5px;max-width:720px;font-size:12.5px}
-.hcta{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
-.hcta a{font-weight:700;font-size:13px;padding:9px 15px;border-radius:9px}
+.herorow{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+.heroleft{flex:1 1 320px;min-width:260px}
+.hcta{display:flex;flex-direction:column;gap:8px;flex:0 0 auto}
+.hcta a{font-weight:700;font-size:13px;padding:9px 16px;border-radius:9px;text-align:center;white-space:nowrap}
 .hcta .p{background:var(--sand);color:var(--green-d)}
 .hcta .s{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .hcta .z{background:#0068ff;color:#fff}
@@ -189,10 +191,12 @@ footer b{color:#fff}
 </header>
 
 <section class="hero">
-  <div class="wrap">
-    <h1>Quỹ căn chuyển nhượng Vinhomes Ocean Park 2 &amp; 3</h1>
-    <p>Biệt thự, liền kề, shophouse, căn góc — cập nhật mỗi ngày. Để lại số để nhận mã căn &amp; giá chính xác.</p>
-    <div class="statline"><b id="s-total">…</b> căn đang bán<span class="dot">•</span>16 phân khu OP2 &amp; 3<span class="dot">•</span>Hỗ trợ xem nhà 24/7</div>
+  <div class="wrap herorow">
+    <div class="heroleft">
+      <h1>Quỹ căn chuyển nhượng Vinhomes Ocean Park 2 &amp; 3</h1>
+      <p>Biệt thự, liền kề, shophouse, căn góc — cập nhật mỗi ngày. Để lại số để nhận mã căn &amp; giá chính xác.</p>
+      <div class="statline"><b id="s-total">…</b> căn đang bán<span class="dot">•</span>16 phân khu OP2 &amp; 3<span class="dot">•</span>Hỗ trợ xem nhà 24/7</div>
+    </div>
     <div class="hcta">
       <a class="p" href="#list">Xem bảng hàng ↓</a>
       <a class="s" href="tel:0971536736">📞 Gọi Trà: 0971 536 736</a>
