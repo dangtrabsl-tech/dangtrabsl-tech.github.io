@@ -447,7 +447,16 @@ function buildAll(){
   DATA.forEach(d=>{ d.pk=tc(d.pk); d.grp=VILLA[d.lo]?'Biệt thự':d.lo; }); // gộp các loại biệt thự
   $('#s-total').textContent=DATA.length;
   fLo.length=1;
-  [...new Set(DATA.map(d=>d.grp))].sort().forEach(l=>fLo.add(new Option(l,l)));
+  var have=new Set(DATA.map(d=>d.lo));
+  var isVilla={'Song lập':1,'Tứ lập':1,'Đơn lập':1,'Biệt thự':1};
+  var opts=[];
+  if(have.has('Liền kề')) opts.push('Liền kề');
+  if(have.has('Shophouse')) opts.push('Shophouse');
+  if(DATA.some(function(d){return d.grp==='Biệt thự';})) opts.push('Biệt thự');
+  ['Song lập','Tứ lập','Đơn lập'].forEach(function(x){ if(have.has(x)) opts.push(x); });
+  ['Căn góc','Mặt hồ'].forEach(function(x){ if(have.has(x)) opts.push(x); });
+  [...have].forEach(function(x){ if(opts.indexOf(x)<0 && !isVilla[x]) opts.push(x); });
+  opts.forEach(function(l){ fLo.add(new Option(l,l)); });
   fillPk();
   render();
 }
@@ -492,7 +501,7 @@ function render(){
   let base = hot ? computeHot(DATA) : (curDu ? DATA.filter(d=>d.du===curDu) : DATA);
   let list=base.filter(d=>{
     if(fPk.value && d.pk!==fPk.value) return false;
-    if(fLo.value && d.grp!==fLo.value) return false;
+    if(fLo.value){ if(fLo.value==='Biệt thự'){ if(d.grp!=='Biệt thự') return false; } else if(d.lo!==fLo.value) return false; }
     if(fDt.value){const[a,b]=fDt.value.split('-').map(Number); if(d.dt<a||d.dt>=b) return false;}
     if(fGia.value){const[a,b]=fGia.value.split('-').map(Number); if(d.gia<a||d.gia>=b) return false;}
     return true;
