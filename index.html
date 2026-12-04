@@ -53,6 +53,7 @@ header{background:var(--green);color:#fff;position:sticky;top:0;z-index:40}
 .astat .b span{font-size:11.5px;color:var(--muted)}
 .listhead{font-size:22px;color:var(--green);font-weight:700;margin:34px 2px 2px}
 .listsub{color:var(--muted);font-size:13px;margin:0 2px}
+.sec-collapsed{display:none}
 /* dự án */
 .alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .lead{font-size:14.5px;color:#33453d;max-width:820px;line-height:1.75;margin-top:6px}
@@ -201,7 +202,7 @@ footer b{color:#fff}
   </div>
 </section>
 
-<section class="section" id="about">
+<section class="section sec-collapsed" id="about">
   <div class="wrap">
     <h2>Giới thiệu về Trà</h2>
     <div class="sub">Người đồng hành cùng bạn tại Ocean Park 2 &amp; 3</div>
@@ -225,7 +226,7 @@ footer b{color:#fff}
   </div>
 </section>
 
-<section class="section alt" id="duan">
+<section class="section alt sec-collapsed" id="duan">
   <div class="wrap">
     <h2>Về đại đô thị Ocean Park 2 &amp; 3</h2>
     <div class="sub">Thuộc Ocean City – chủ đầu tư Vinhomes, phía Đông Hà Nội (Hưng Yên)</div>
@@ -606,6 +607,15 @@ function render(){
 }
 
 [fPk,fLo,fDt,fGia,sortSel].forEach(el=>el.addEventListener('change',render));
+
+// menu: mở mục Giới thiệu / Dự án khi khách bấm
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]'); if(!a) return;
+  var el=document.getElementById(a.getAttribute('href').slice(1)); if(!el) return;
+  el.classList.remove('sec-collapsed');
+  e.preventDefault();
+  el.scrollIntoView({behavior:'smooth'});
+});
 
 // form nhận thông tin khách
 let curCan=null;
