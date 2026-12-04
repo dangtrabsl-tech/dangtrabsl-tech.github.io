@@ -86,6 +86,16 @@ header{background:var(--green);color:#fff;position:sticky;top:0;z-index:40}
 .okbox .big{font-size:42px}
 .okbox p{font-size:14px;color:#2c3d36;margin:8px 0 4px}
 .okbox .zl{display:inline-flex;gap:8px;background:#0068ff;color:#fff;font-weight:700;padding:10px 16px;border-radius:10px;margin-top:10px;font-size:14px}
+/* sơ đồ phân khu */
+.zgrp{margin-top:18px}
+.zgrp h4{font-size:14px;color:var(--green);font-weight:700;margin-bottom:10px}
+.ztiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:720px){.ztiles{grid-template-columns:repeat(2,1fr)}}
+.ztile{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);cursor:pointer;text-align:left;font-family:inherit;transition:.12s}
+.ztile:hover{border-color:var(--green);box-shadow:0 4px 12px rgba(10,60,45,.1)}
+.ztile .zpk{font-weight:700;font-size:14px;color:#1f332b}
+.ztile .zn{font-size:13px;color:var(--sand-d);font-weight:600;margin-top:3px}
+.ztile .zn b{font-size:18px;color:var(--green)}
 .stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 16px}
 .stat b{font-size:20px;display:block}
@@ -230,6 +240,14 @@ footer b{color:#fff}
       <div class="a"><i>🏡</i><span>Biệt thự, liền kề, shophouse – sổ lâu dài</span></div>
     </div>
     <a class="vrbtn" href="tel:0971536736">🧭 Nhận link tham quan VR360 &amp; mặt bằng</a>
+  </div>
+</section>
+
+<section class="section" id="sodo">
+  <div class="wrap">
+    <h2>Quỹ căn theo phân khu</h2>
+    <div class="sub">Số căn đang chào bán ở từng phân khu, cập nhật theo ngày. Bấm vào một phân khu để xem bảng hàng.</div>
+    <div id="zones"></div>
   </div>
 </section>
 
@@ -458,8 +476,31 @@ function buildAll(){
   [...have].forEach(function(x){ if(opts.indexOf(x)<0 && !isVilla[x]) opts.push(x); });
   opts.forEach(function(l){ fLo.add(new Option(l,l)); });
   fillPk();
+  renderZones();
   render();
 }
+function renderZones(){
+  var z=document.getElementById('zones'); if(!z) return;
+  var html='';
+  [['OP2','Ocean Park 2'],['OP3','Ocean Park 3']].forEach(function(g){
+    var du=g[0], pks=[...new Set(DATA.filter(function(d){return d.du===du;}).map(function(d){return d.pk;}))];
+    if(!pks.length) return;
+    html+='<div class="zgrp"><h4>'+g[1]+'</h4><div class="ztiles">';
+    pks.forEach(function(pk){
+      var n=DATA.filter(function(d){return d.du===du&&d.pk===pk;}).length;
+      html+='<button class="ztile" data-du="'+du+'" data-pk="'+pk+'"><div class="zpk">'+pk+'</div><div class="zn"><b>'+n+'</b> căn đang bán</div></button>';
+    });
+    html+='</div></div>';
+  });
+  z.innerHTML=html;
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('.ztile'); if(!t) return;
+  var du=t.dataset.du, pk=t.dataset.pk;
+  document.querySelectorAll('#tabs .tab').forEach(function(x){ x.classList.toggle('active', x.dataset.du===du); });
+  curDu=du; fillPk(); fPk.value=pk; render();
+  var el=document.getElementById('list'); if(el) el.scrollIntoView({behavior:'smooth'});
+});
 function loadData(){
   if(!DATA_URL){ buildAll(); return; }
   window.__onData=function(arr){ if(Array.isArray(arr)&&arr.length) DATA=arr; buildAll(); };
