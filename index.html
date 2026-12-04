@@ -68,6 +68,23 @@ header{background:var(--green);color:#fff;position:sticky;top:0;z-index:40}
 .amen .a{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#2c3d36;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
 .amen .a i{font-style:normal;font-size:18px;flex:none;line-height:1.3}
 .vrbtn{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:var(--sand);color:var(--green-d);font-weight:700;font-size:14px;padding:11px 18px;border-radius:10px}
+/* form nhận thông tin khách */
+.ov{position:fixed;inset:0;background:rgba(10,40,30,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.ov.on{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:380px;width:100%;padding:22px;position:relative}
+.modal h3{color:var(--green);font-size:18px;font-weight:700;margin-bottom:4px}
+.modal .cap{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.5}
+.cansum{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:6px;color:#2c3d36}
+.modal label{font-size:12px;color:var(--muted);font-weight:600;display:block;margin:12px 0 4px}
+.modal input{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:15px;font-family:inherit}
+.modal input:focus{outline:2px solid var(--green);border-color:var(--green)}
+.merr{color:#c0392b;font-size:12.5px;margin-top:8px;display:none}
+.send{width:100%;margin-top:16px;background:var(--sand);color:var(--green-d);font-weight:700;font-size:15px;border:0;border-radius:10px;padding:13px;cursor:pointer;font-family:inherit}
+.mx{position:absolute;top:10px;right:14px;font-size:24px;color:var(--muted);cursor:pointer;line-height:1;border:0;background:none}
+.okbox{text-align:center;padding:6px 0}
+.okbox .big{font-size:42px}
+.okbox p{font-size:14px;color:#2c3d36;margin:8px 0 4px}
+.okbox .zl{display:inline-flex;gap:8px;background:#0068ff;color:#fff;font-weight:700;padding:10px 16px;border-radius:10px;margin-top:10px;font-size:14px}
 .stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 16px}
 .stat b{font-size:20px;display:block}
@@ -114,7 +131,7 @@ header{background:var(--green);color:#fff;position:sticky;top:0;z-index:40}
 .code{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-top:2px}
 .code .lk{background:#f0efe9;border:1px dashed #cfcabb;border-radius:6px;padding:2px 8px;letter-spacing:2px;color:#9a9484;font-weight:700}
 .cta{margin:4px 14px 14px;display:flex;gap:8px}
-.cta a{flex:1;text-align:center;font-weight:700;font-size:13px;padding:10px;border-radius:10px}
+.cta a,.cta button{flex:1;text-align:center;font-weight:700;font-size:13px;padding:10px;border-radius:10px;border:0;cursor:pointer;font-family:inherit}
 .cta .main{background:var(--sand);color:var(--green-d)}
 .cta .zalo{background:#0068ff;color:#fff;flex:none;width:46px;display:flex;align-items:center;justify-content:center}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 10px}
@@ -257,6 +274,31 @@ footer b{color:#fff}
 <div class="float">
   <a class="call" href="tel:0971536736">📞</a>
   <a class="zl" href="https://zalo.me/0971536736" target="_blank">Zalo</a>
+</div>
+
+<div class="ov" id="ov">
+  <div class="modal">
+    <button class="mx" id="mx" aria-label="Đóng">×</button>
+    <div id="mform">
+      <h3>Nhận mã căn &amp; giá chính xác</h3>
+      <div class="cap">Để lại thông tin, Trà sẽ gửi mã căn, giá chính xác và hỗ trợ xem nhà.</div>
+      <div class="cansum" id="mcan"></div>
+      <label>Họ tên</label>
+      <input id="mname" placeholder="Nguyễn Văn A">
+      <label>Số điện thoại / Zalo</label>
+      <input id="mphone" type="tel" inputmode="numeric" placeholder="09xx xxx xxx">
+      <div class="merr" id="merr">Vui lòng nhập số điện thoại hợp lệ.</div>
+      <button class="send" id="msend">Gửi cho Trà</button>
+    </div>
+    <div id="mok" style="display:none">
+      <div class="okbox">
+        <div class="big">✅</div>
+        <p><b>Đã gửi!</b> Trà sẽ liên hệ với bạn sớm nhất.</p>
+        <p style="color:var(--muted);font-size:12.5px">Cần gấp? Nhắn Zalo trực tiếp:</p>
+        <a class="zl" href="https://zalo.me/0971536736" target="_blank">Nhắn Zalo cho Trà</a>
+      </div>
+    </div>
+  </div>
 </div>
 
 <footer>
@@ -472,7 +514,7 @@ function render(){
         <div class="code"><span>Mã căn:</span><span class="lk">••••</span><span>(ẩn)</span></div>
       </div>
       <div class="cta">
-        <a class="main" href="tel:0971536736">Nhận mã căn &amp; giá</a>
+        <button class="main lead" data-du="${d.du}" data-pk="${pkShort}" data-dt="${d.dt}" data-gia="${d.gia}">Nhận mã căn &amp; giá</button>
         <a class="zalo" href="https://zalo.me/0971536736" target="_blank">Zalo</a>
       </div>
     </div>`;
@@ -480,6 +522,33 @@ function render(){
 }
 
 [fPk,fLo,fDt,fGia,sortSel].forEach(el=>el.addEventListener('change',render));
+
+// form nhận thông tin khách
+let curCan=null;
+function openLead(d){
+  curCan=d;
+  document.getElementById('mcan').innerHTML='Căn quan tâm: <b>'+d.du+' · '+d.pk+'</b> · '+d.dt+' m² · '+d.gia+' tỷ';
+  document.getElementById('mname').value='';
+  document.getElementById('mphone').value='';
+  document.getElementById('merr').style.display='none';
+  document.getElementById('mform').style.display='';
+  document.getElementById('mok').style.display='none';
+  document.getElementById('ov').classList.add('on');
+}
+function closeLead(){ document.getElementById('ov').classList.remove('on'); }
+document.getElementById('mx').onclick=closeLead;
+document.getElementById('ov').addEventListener('click',e=>{ if(e.target.id==='ov') closeLead(); });
+document.addEventListener('click',e=>{ const b=e.target.closest('.lead'); if(b) openLead(b.dataset); });
+document.getElementById('msend').onclick=function(){
+  const name=document.getElementById('mname').value.trim();
+  const phone=document.getElementById('mphone').value.trim();
+  if(phone.replace(/\D/g,'').length<9){ document.getElementById('merr').style.display='block'; return; }
+  const can=curCan?(curCan.du+' · '+curCan.pk+' · '+curCan.dt+'m² · '+curCan.gia+' tỷ'):'';
+  if(DATA_URL){ try{ fetch(DATA_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:name,phone:phone,can:can})}); }catch(e){} }
+  document.getElementById('mform').style.display='none';
+  document.getElementById('mok').style.display='';
+};
+
 loadData();
 </script>
 </body>
