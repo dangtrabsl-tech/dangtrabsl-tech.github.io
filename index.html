@@ -395,8 +395,10 @@ const $=s=>document.querySelector(s);
 const grid=$('#grid'), fPk=$('#f-pk'), fLo=$('#f-lo'), fDt=$('#f-dt'), fGia=$('#f-gia'), sortSel=$('#sort');
 let curDu='';
 
+function tc(s){return (s||'').toString().toLowerCase().split(' ').map(w=>w?w[0].toUpperCase()+w.slice(1):w).join(' ');}
 function buildAll(){
   DATA=DATA.filter(d=>d&&d.gia>=3&&d.dt>=20); // bỏ căn giá nhập sai (thiếu số)
+  DATA.forEach(d=>{ d.pk=tc(d.pk); });        // tên phân khu viết hoa chữ đầu
   $('#s-total').textContent=DATA.length;
   fLo.length=1;
   [...new Set(DATA.map(d=>d.lo))].sort().forEach(l=>fLo.add(new Option(l,l)));
